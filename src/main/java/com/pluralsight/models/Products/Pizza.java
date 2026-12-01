@@ -1,0 +1,4 @@
+package com.pluralsight.models.Products;
+
+public class Pizza {
+}
