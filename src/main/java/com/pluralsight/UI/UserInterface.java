@@ -8,7 +8,7 @@ public class UserInterface {
 
     public static void displayHomeScreen() {
 
-        private Order order;
+
 
             String homeScreenText = """
                     
@@ -38,9 +38,9 @@ public class UserInterface {
         Order order = new Order();
         String menu = """
                 ===START YOUR ORDER===
-                1) Add Pizza 
+                1) Add Pizza
                 2) Add Drink
-                3) Add Garlic Knots 
+                3) Add Garlic Knots
                 4) Checkout
                 0) Cancel Order
                 Select an option: """;
