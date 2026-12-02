@@ -48,9 +48,9 @@ public class UserInterface {
         do {
             choice = Console.promptForInt(menu);
             switch (choice) {
-                case 1 -> addPizza();
-                case 2 -> addDrink();
-                case 3 -> addGarlicKnots();
+                case 1 -> addPizza(order);
+                case 2 -> addDrink(order);
+                case 3 -> addGarlicKnots(order);
                 case 4 -> {
                     if (checkout()) return;
                 }
@@ -60,15 +60,15 @@ public class UserInterface {
         } while (choice != 0 );
     }
 
-    private static void addPizza() {
+    private static void addPizza(Order order) {
 
     }
 
-    private static void addDrink () {
+    private static void addDrink (Order order) {
 
     }
 
-    private static void addGarlicKnots() {
+    private static void addGarlicKnots(Order order) {
 
     }
 

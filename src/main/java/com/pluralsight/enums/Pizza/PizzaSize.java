@@ -1,7 +1,7 @@
 package com.pluralsight.enums.Pizza;
 
 public enum PizzaSize {
-    PERSONAL,
-    MEIDUM,
+    PERSONAL(8.50),
+    MEDIUM,
     LARGE
 }
