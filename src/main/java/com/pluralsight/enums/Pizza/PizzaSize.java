@@ -3,7 +3,7 @@ package com.pluralsight.enums.Pizza;
 public enum PizzaSize {
     PERSONAL(8.50),
     MEDIUM(12.00),
-    LARGE(16.00);
+    LARGE(16.50);
 
     private final double price;
 

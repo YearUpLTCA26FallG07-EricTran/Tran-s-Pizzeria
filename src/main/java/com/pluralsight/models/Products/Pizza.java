@@ -27,7 +27,7 @@ public class Pizza extends Product {
     public double getPrice() {
         double price = size.getPrice();
         for (Toppings topping : toppings) {
-            price += topping.getPrice();
+            price += topping.getPrice(size);
         }
         return price;
     }
