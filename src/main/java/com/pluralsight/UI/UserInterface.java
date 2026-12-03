@@ -19,32 +19,28 @@ import com.pluralsight.util.ReceiptWriter;
 
 public class UserInterface {
 
-
-
     public static void displayHomeScreen() {
 
-
-
-            String homeScreenText = """
-                    
-                      ================================
-                                HOME SCREEN
-                      ================================
-                    
-                    
-                      1) New Order
-                      0) Exit
-                    
-                    
-                    Select an Option: """;
-            int choice;
+        String homeScreenText = """
+                
+                  ================================
+                            HOME SCREEN
+                  ================================
+                
+                
+                  1) New Order
+                  0) Exit
+                
+                
+                Select an Option: """;
+        int choice;
         do {
             choice = Console.promptForInt(homeScreenText);
 
-            switch(choice) {
+            switch (choice) {
                 case 1 -> starNewOrder();
                 case 0 -> System.out.println("Closing POS system");
-                default -> System.out.println("f");
+                default -> System.out.println("Invalid option.");
             }
         } while (choice != 0);
     }
@@ -70,37 +66,166 @@ public class UserInterface {
                     if (checkout(order)) return;
                 }
                 case 0 -> order.clearOrder();
-                default -> System.out.println("Invalid");
+                default -> System.out.println("Invalid option.");
             }
-        } while (choice != 0 );
+        } while (choice != 0);
     }
 
-    private static <T> T chooseFromList(String title, T[] options) {
+    private static PizzaCrust chooseCrust() {
+        String menu = """
+                Select your crust:
+                1) Thin
+                2) Regular
+                3) Thick
+                4) Cauliflower
+                0) Cancel
+                Select an option: """;
         while (true) {
-            System.out.println(title);
-            for (int i = 0; i < options.length; i++) {
-                System.out.println((i + 1) + ") " + options[i]);
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return PizzaCrust.THIN; }
+                case 2 -> { return PizzaCrust.REGULAR; }
+                case 3 -> { return PizzaCrust.THICK; }
+                case 4 -> { return PizzaCrust.CAULIFLOWER; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
             }
-            System.out.println("0) None / Done");
+        }
+    }
 
-            int choice = Console.promptForInt("Select an option: ");
-            if (choice == 0) return null;
-            if (choice >= 1 && choice <= options.length) return options[choice - 1];
-            System.out.println("Invalid option.");
+    private static PizzaSize chooseSize() {
+        String menu = """
+                Pizza size:
+                1) Personal 8"
+                2) Medium 12"
+                3) Large 16"
+                0) Cancel
+                Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return PizzaSize.PERSONAL; }
+                case 2 -> { return PizzaSize.MEDIUM; }
+                case 3 -> { return PizzaSize.LARGE; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    private static MeatType chooseMeat() {
+        String menu = """
+                Meat:
+                1) Pepperoni
+                2) Sausage
+                3) Ham
+                4) Bacon
+                5) Chicken
+                6) Meatball
+                0) Done
+                Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return MeatType.PEPPERONI; }
+                case 2 -> { return MeatType.SAUSAGE; }
+                case 3 -> { return MeatType.HAM; }
+                case 4 -> { return MeatType.BACON; }
+                case 5 -> { return MeatType.CHICKEN; }
+                case 6 -> { return MeatType.MEATBALL; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    private static CheeseType chooseCheese() {
+        String menu = """
+                Cheese:
+                1) Mozzarella
+                2) Parmesan
+                3) Ricotta
+                4) Goat cheese
+                5) Feta
+                0) Done
+                Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return CheeseType.MOZZARELLA; }
+                case 2 -> { return CheeseType.PARMESAN; }
+                case 3 -> { return CheeseType.RICOTTA; }
+                case 4 -> { return CheeseType.GOAT_CHEESE; }
+                case 5 -> { return CheeseType.FETA; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    private static RegularToppingType chooseRegularTopping() {
+        String menu = """
+                Other toppings:
+                1) Onions
+                2) Mushrooms
+                3) Bell peppers
+                4) Olives
+                5) Tomatoes
+                6) Spinach
+                7) Basil
+                8) Pineapple
+                9) Anchovies
+                0) Done
+                Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return RegularToppingType.ONIONS; }
+                case 2 -> { return RegularToppingType.MUSHROOMS; }
+                case 3 -> { return RegularToppingType.BELL_PEPPERS; }
+                case 4 -> { return RegularToppingType.OLIVES; }
+                case 5 -> { return RegularToppingType.TOMATOES; }
+                case 6 -> { return RegularToppingType.SPINACH; }
+                case 7 -> { return RegularToppingType.BASIL; }
+                case 8 -> { return RegularToppingType.PINEAPPLE; }
+                case 9 -> { return RegularToppingType.ANCHOVIES; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    private static Sauces chooseSauce() {
+        String menu = """
+                Sauces:
+                1) Marinara
+                2) Alfredo
+                3) Pesto
+                4) BBQ
+                5) Buffalo
+                6) Olive oil
+                0) Done
+                Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return Sauces.MARINARA; }
+                case 2 -> { return Sauces.ALFREDO; }
+                case 3 -> { return Sauces.PESTO; }
+                case 4 -> { return Sauces.BBQ; }
+                case 5 -> { return Sauces.BUFFALO; }
+                case 6 -> { return Sauces.OLIVE_OIL; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
         }
     }
 
     private static void addPizza(Order order) {
-        PizzaCrust crust = chooseFromList("Select your crust:", PizzaCrust.values());
+        PizzaCrust crust = chooseCrust();
         if (crust == null) return;
 
-        PizzaSize size = chooseFromList("Pizza size:", PizzaSize.values());
+        PizzaSize size = chooseSize();
         if (size == null) return;
 
         Pizza pizza = new Pizza(size, crust);
 
         MeatType meat;
-        while ((meat = chooseFromList("Meat (0 when done):", MeatType.values())) != null) {
+        while ((meat = chooseMeat()) != null) {
             pizza.addTopping(new Meat(meat, false));
             if (Console.promptForChar("Extra " + meat + "? (Y/N): ", "YN") == 'Y') {
                 pizza.addTopping(new Meat(meat, true));
@@ -108,7 +233,7 @@ public class UserInterface {
         }
 
         CheeseType cheese;
-        while ((cheese = chooseFromList("Cheese (0 when done):", CheeseType.values())) != null) {
+        while ((cheese = chooseCheese()) != null) {
             pizza.addTopping(new Cheese(cheese, false));
             if (Console.promptForChar("Extra " + cheese + "? (Y/N): ", "YN") == 'Y') {
                 pizza.addTopping(new Cheese(cheese, true));
@@ -116,12 +241,12 @@ public class UserInterface {
         }
 
         RegularToppingType topping;
-        while ((topping = chooseFromList("Other toppings (0 when done):", RegularToppingType.values())) != null) {
+        while ((topping = chooseRegularTopping()) != null) {
             pizza.addTopping(new RegularTopping(topping));
         }
 
         Sauces sauce;
-        while ((sauce = chooseFromList("Sauces (0 when done):", Sauces.values())) != null) {
+        while ((sauce = chooseSauce()) != null) {
             pizza.addTopping(new Sauce(sauce));
         }
 
@@ -131,10 +256,10 @@ public class UserInterface {
 
     private static void addDrink(Order order) {
         String sizeMenu = """
-            1) Small
-            2) Medium
-            3) Large
-            Select a size: """;
+                1) Small
+                2) Medium
+                3) Large
+                Select a size: """;
 
         int choice = Console.promptForInt(sizeMenu);
 
@@ -183,8 +308,4 @@ public class UserInterface {
 
         return true; // either way, go back to the home screen
     }
-
-
-
-
 }
