@@ -1,7 +1,17 @@
 package com.pluralsight.enums;
 
 public enum DrinkSize {
-    SMALL,
-    MEDIUM,
-    LARGE
+    SMALL(2.00),
+    MEDIUM(2.50),
+    LARGE(3.00);
+
+    private final double price;
+
+    DrinkSize(double price) {
+        this.price = price;
+    }
+
+    public double getPrice() {
+        return price;
+    }
 }

@@ -14,8 +14,7 @@ public class Drink extends Product {
 
     @Override
     public double getPrice() {
-        // replace with your real prices
-        return 2.00;
+        return size.getPrice();
     }
 
     @Override

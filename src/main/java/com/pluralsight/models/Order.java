@@ -37,4 +37,16 @@ public class Order {
         products.clear();
     }
 
+    public String getOrderDetails() {
+        String details = "";
+
+        for (Product product : products) {
+            details += product.getDescription() + " - $" + String.format("%.2f", product.getPrice()) + "\n";
+        }
+
+        details += "Total: $" + String.format("%.2f", getTotal());
+
+        return details;
+    }
+
 }
