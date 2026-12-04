@@ -48,15 +48,16 @@ public class UserInterface {
     private static void starNewOrder() {
         Order order = new Order();
         String menu = """
-                ===START YOUR ORDER===
-                1) Add Pizza
-                2) Add Drink
-                3) Add Garlic Knots
-                4) Checkout
-                0) Cancel Order
-                Select an option: """;
+            ===START YOUR ORDER===
+            1) Add Pizza
+            2) Add Drink
+            3) Add Garlic Knots
+            4) Checkout
+            0) Cancel Order
+            Select an option: """;
         int choice;
         do {
+            showOrderSummary(order);
             choice = Console.promptForInt(menu);
             switch (choice) {
                 case 1 -> addPizza(order);
@@ -250,11 +251,16 @@ public class UserInterface {
             pizza.addTopping(new Sauce(sauce));
         }
 
+        if (Console.promptForChar("Would you like stuffed crust? (Y/N): ", "YN") == 'Y') {
+            pizza.setStuffedCrust(true);
+        }
+
         order.addItem(pizza);
         System.out.println("Pizza added.");
     }
 
     private static void addDrink(Order order) {
+
         String sizeMenu = """
                 1) Small
                 2) Medium
@@ -274,10 +280,33 @@ public class UserInterface {
             }
         }
 
-        String flavor = Console.promptForString("Flavor: ");
-
+        String flavor = chooseFlavor();
+        if (flavor == null) return;
         order.addItem(new Drink(size, flavor));
         System.out.println("Drink added.");
+    }
+
+    private static String chooseFlavor() {
+        String menu = """
+            Select a flavor:
+            1) Coke
+            2) Diet Coke
+            3) Sprite
+            4) Root Beer
+            5) Lemonade
+            0) Cancel
+            Select an option: """;
+        while (true) {
+            switch (Console.promptForInt(menu)) {
+                case 1 -> { return "Coke"; }
+                case 2 -> { return "Diet Coke"; }
+                case 3 -> { return "Sprite"; }
+                case 4 -> { return "Root Beer"; }
+                case 5 -> { return "Lemonade"; }
+                case 0 -> { return null; }
+                default -> System.out.println("Invalid option.");
+            }
+        }
     }
 
     private static void addGarlicKnots(Order order) {
@@ -307,5 +336,10 @@ public class UserInterface {
         }
 
         return true; // either way, go back to the home screen
+    }
+
+    private static void showOrderSummary(Order order) {
+        System.out.println("\nItems: " + order.getProducts().size());
+        System.out.println("Current Total: $" + String.format("%.2f", order.getTotal()));
     }
 }

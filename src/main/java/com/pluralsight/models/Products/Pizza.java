@@ -22,6 +22,13 @@ public class Pizza extends Product {
     public void addTopping(Toppings topping) {
         toppings.add(topping);
     }
+    private boolean stuffedCrust;
+
+    public void setStuffedCrust(boolean stuffedCrust) {
+        this.stuffedCrust = stuffedCrust;
+    }
+
+
 
     @Override
     public double getPrice() {
@@ -34,6 +41,10 @@ public class Pizza extends Product {
 
     @Override
     public String getDescription() {
-        return size + " " + crust + " pizza with " + toppings;
+        String description = size + " " + crust + " pizza with " + toppings;
+        if (stuffedCrust) {
+            description += " (stuffed crust)";
+        }
+        return description;
     }
 }
